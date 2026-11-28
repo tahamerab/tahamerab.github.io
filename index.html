@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>مبارياتي — مباريات التوظيف بالمغرب والأدوات المجانية</title>
+    <meta name="description" content="مباريات التوظيف الجارية بالمغرب مع عدّاد آخر أجل، متابعة النتائج، حاسبة الراتب الصافي، منشئ السيرة الذاتية ونماذج الرسائل التحفيزية." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#F6F4EE; --surface:#FFFFFF; --surface2:#EFECE3;
+        --ink:#182420; --muted:#5A6B62; --faint:#84936F;
+        --brand:#0C6B4F; --brand-strong:#084C38; --brand-soft:#E2EFE8;
+        --amber:#B96A00; --amber-soft:#FBF0DC;
+        --danger:#B3372A; --danger-soft:#FBE9E6;
+        --line:#E0DACB; --line-strong:#CFC8B4;
+        --shadow:0 1px 2px rgba(24,36,32,.05),0 8px 24px -12px rgba(24,36,32,.18);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0D1411; --surface:#16211C; --surface2:#1C2A23;
+          --ink:#ECF3EF; --muted:#A3B8AC; --faint:#71857A;
+          --brand:#35B183; --brand-strong:#7CD3AE; --brand-soft:#173528;
+          --amber:#E8A33D; --amber-soft:#33270F;
+          --danger:#F08374; --danger-soft:#3A1D18;
+          --line:#26362D; --line-strong:#35493E;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+        font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      a{color:var(--brand)}
+      :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+      .wrap{max-width:1120px;margin-inline:auto;padding-inline:16px}
+
+      /* ---------- Nav ---------- */
+      .topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .topbar-in{display:flex;align-items:center;gap:6px;height:58px;overflow-x:auto;scrollbar-width:none}
+      .topbar-in::-webkit-scrollbar{display:none}
+      .brandmark{font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap;padding-inline-end:10px}
+      .brandmark b{color:var(--brand)}
+      .topbar nav{display:flex;gap:2px}
+      .topbar nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;
+        padding:8px 12px;border-radius:999px;white-space:nowrap;min-height:2.25rem;display:inline-flex;align-items:center}
+      .topbar nav a:hover{color:var(--ink);background:var(--surface2)}
+
+      /* ---------- Hero ---------- */
+      .hero{background:var(--brand-strong);color:#F2F7F3;margin-bottom:0}
+      @media (prefers-color-scheme: dark){.hero{background:#0A2A20}}
+      .hero-in{padding:38px 0 30px}
+      .hero h1{font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.3;margin:0 0 10px;font-weight:700;max-width:22ch}
+      .hero p.lead{margin:0 0 22px;color:#CFE3D8;font-size:clamp(1rem,2.6vw,1.13rem);max-width:62ch}
+      .searchbar{display:flex;gap:8px;max-width:640px}
+      .searchbar input{flex:1;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:1rem;
+        background:#fff;color:#182420;min-height:3rem}
+      .searchbar input::placeholder{color:#7A8A81}
+      .hero-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+      @media(min-width:760px){.hero-grid{grid-template-columns:1.2fr .8fr}}
+      .nextbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:16px 18px}
+      .nextbox .k{font-size:.85rem;color:#BCD6C8;font-weight:600;margin-bottom:4px}
+      .nextbox .t{font-weight:700;font-size:1.05rem;line-height:1.5}
+      .countbig{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+      .countbig .cell{background:rgba(0,0,0,.22);border-radius:10px;padding:8px 6px;min-width:70px;text-align:center}
+      .countbig .n{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+      .countbig .u{font-size:.78rem;color:#BCD6C8}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+      .stat .n{font-size:1.6rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+      .stat .l{font-size:.86rem;color:var(--muted);font-weight:500}
+
+      /* ---------- Sections ---------- */
+      section{padding:34px 0 6px}
+      .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+      .sec-head h2{font-size:1.45rem;margin:0;font-weight:700}
+      .sec-head .sub{color:var(--muted);font-size:.95rem}
+      .sec-note{color:var(--muted);font-size:.9rem;margin:4px 0 18px;max-width:75ch}
+
+      /* ---------- Filters ---------- */
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+      .chip{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;min-height:2.5rem}
+      .chip:hover{border-color:var(--brand)}
+      .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#0B1F17}}
+
+      /* ---------- Concours cards ---------- */
+      .grid{display:grid;grid-template-columns:1fr;gap:14px}
+      @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:1020px){.grid{grid-template-columns:1fr 1fr 1fr}}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+      .card .org{font-size:.85rem;font-weight:600;color:var(--brand);letter-spacing:.01em}
+      .card h3{margin:0;font-size:1.08rem;line-height:1.55;font-weight:700}
+      .meta{display:flex;flex-wrap:wrap;gap:6px}
+      .tag{background:var(--surface2);border-radius:8px;padding:3px 10px;font-size:.82rem;font-weight:600;color:var(--muted)}
+      .tag.posts{background:var(--brand-soft);color:var(--brand)}
+      .specs{font-size:.9rem;color:var(--muted);margin:0}
+      .deadline{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px}
+      .deadline .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+      .deadline .lbl{font-size:.85rem;color:var(--muted);font-weight:600}
+      .deadline .date{font-weight:700}
+      .remain{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-weight:700;font-size:.95rem;
+        background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:5px 13px;font-variant-numeric:tabular-nums}
+      .remain.soon{background:var(--amber-soft);color:var(--amber)}
+      .remain.urgent{background:var(--danger-soft);color:var(--danger)}
+      .remain .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+      @media (prefers-reduced-motion: no-preference){
+        .remain.urgent .dot{animation:pulse 1.2s ease-in-out infinite}
+        @keyframes pulse{50%{opacity:.25}}
+      }
+      .remain.done{background:var(--surface2);color:var(--muted)}
+      .examline{font-size:.87rem;color:var(--muted);margin-top:8px}
+      .card .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+        font:inherit;font-weight:700;font-size:.93rem;border-radius:10px;padding:9px 16px;cursor:pointer;
+        border:1px solid transparent;min-height:2.6rem}
+      .btn.primary{background:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){.btn.primary{color:#0B1F17}}
+      .btn.primary:hover{background:var(--brand-strong)}
+      .btn.ghost{background:transparent;color:var(--brand);border-color:var(--line-strong)}
+      .btn.ghost:hover{border-color:var(--brand)}
+      .empty{display:none;background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);
+        padding:26px;text-align:center;color:var(--muted);font-weight:600}
+      .card h3 a{color:inherit;text-decoration:none}
+      .card h3 a:hover{color:var(--brand);text-decoration:underline}
+
+      /* ---------- Detail view (internal concours page) ---------- */
+      body.view-detail .hero,body.view-detail main,body.view-detail footer{display:none}
+      #detailView{padding:26px 0 10px}
+      .backlink{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--brand);
+        text-decoration:none;margin-bottom:14px;min-height:2.25rem}
+      .backlink:hover{text-decoration:underline}
+      .d-org{font-size:.9rem;font-weight:600;color:var(--brand)}
+      .d-title{font-size:clamp(1.45rem,4.6vw,2.05rem);line-height:1.45;margin:6px 0 12px;font-weight:700}
+      .d-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px;align-items:start}
+      @media(min-width:880px){.d-grid{grid-template-columns:1fr 330px}}
+      .d-side{order:-1}
+      @media(min-width:880px){.d-side{order:0}}
+      .d-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px}
+      .d-sec h2{font-size:1.13rem;margin:0 0 10px;font-weight:700}
+      .d-sec p{margin:0 0 8px}
+      .d-sec ul,.d-sec ol{margin:0;padding-inline-start:22px}
+      .d-sec li{margin-bottom:7px}
+      .d-sec li:last-child{margin-bottom:0}
+      .d-note{font-size:.88rem;color:var(--muted);margin-top:10px}
+      table.spec{width:100%;border-collapse:collapse;font-size:.96rem}
+      table.spec td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+      table.spec tr:last-child td{border-bottom:0}
+      table.spec td.n{text-align:left;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--brand)}
+      .applybox{background:var(--brand-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+      @media(min-width:880px){.applybox{position:sticky;top:74px}}
+      .applybox .ab-lbl{font-size:.85rem;font-weight:600;color:var(--muted)}
+      .applybox .ab-date{font-weight:700;font-size:1.02rem;margin:2px 0 4px}
+      .applybox .btn{width:100%;margin-top:14px;font-size:1rem}
+      .applybox .ab-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+
+      /* ---------- Suivi / portals ---------- */
+      .suivi-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+      .suivi-card h3{margin:0;font-size:1.05rem}
+      .badge-closed{align-self:flex-start;background:var(--amber-soft);color:var(--amber);
+        font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 11px}
+      .portals{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+      @media(min-width:680px){.portals{grid-template-columns:1fr 1fr}}
+      .portal{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);
+        border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;color:var(--ink)}
+      .portal:hover{border-color:var(--brand)}
+      .portal .pn{font-weight:700;font-size:.97rem}
+      .portal .pd{font-size:.83rem;color:var(--muted)}
+      .portal .arr{color:var(--brand);font-weight:700;flex:none}
+
+      /* ---------- Tools ---------- */
+      .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:20px;margin-bottom:8px}
+      .tool h3{margin:0 0 4px;font-size:1.2rem}
+      .tool .desc{color:var(--muted);font-size:.93rem;margin:0 0 18px;max-width:70ch}
+      .form-grid{display:grid;grid-template-columns:1fr;gap:14px}
+      @media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr}}
+      .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+      .field input,.field select,.field textarea{width:100%;border:1px solid var(--line-strong);border-radius:10px;
+        padding:10px 12px;font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);min-height:2.75rem}
+      .field textarea{min-height:5.5rem;resize:vertical}
+      .field .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+      .seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+      .seg button{border:0;background:transparent;font:inherit;font-weight:700;font-size:.92rem;color:var(--muted);
+        border-radius:999px;padding:8px 18px;cursor:pointer;min-height:2.5rem}
+      .seg button[aria-pressed="true"]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+      .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+      .presets button{border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:inherit;
+        font-size:.85rem;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer;min-height:2.25rem}
+      .presets button:hover{color:var(--brand);border-color:var(--brand)}
+      .result-box{background:var(--brand-soft);border-radius:12px;padding:16px 18px;margin-top:18px}
+      .result-box .big{font-size:1.9rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.25}
+      .result-box .big small{font-size:1rem;font-weight:600}
+      table.breakdown{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem}
+      table.breakdown td{padding:8px 4px;border-bottom:1px solid var(--line)}
+      table.breakdown td.v{text-align:left;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+      table.breakdown tr:last-child td{border-bottom:0}
+      table.breakdown .neg{color:var(--danger)}
+      .fineprint{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+      /* CV */
+      .cv-layout{display:grid;grid-template-columns:1fr;gap:18px}
+      @media(min-width:900px){.cv-layout{grid-template-columns:1fr 1fr}}
+      .dynlist{display:flex;flex-direction:column;gap:10px}
+      .dynitem{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+      .dynitem input,.dynitem textarea{width:100%;border:1px solid var(--line-strong);border-radius:8px;
+        padding:8px 10px;font:inherit;font-size:.95rem;background:var(--surface);color:var(--ink);min-height:2.5rem}
+      .dynitem textarea{min-height:3.4rem;resize:vertical}
+      .addbtn{align-self:flex-start}
+      .cv-preview{background:#fff;color:#1d2a24;border:1px solid var(--line-strong);border-radius:8px;
+        padding:26px 24px;min-height:420px;font-size:.92rem;line-height:1.6;box-shadow:var(--shadow)}
+      .cv-preview h4{font-size:1.35rem;margin:0;color:#0C6B4F}
+      .cv-preview .role{font-weight:600;color:#41544A;margin:2px 0 6px}
+      .cv-preview .contact{font-size:.83rem;color:#5A6B62;border-bottom:2px solid #0C6B4F;padding-bottom:10px;margin-bottom:12px}
+      .cv-preview h5{font-size:.95rem;color:#0C6B4F;margin:14px 0 4px;border-bottom:1px solid #DCE5DF;padding-bottom:3px}
+      .cv-preview p{margin:0 0 6px}
+      .cv-preview .item{margin-bottom:8px}
+      .cv-preview .item b{display:block}
+      .cv-preview .item span{color:#5A6B62;font-size:.85rem}
+      .tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+      /* Letter */
+      .letter-preview{background:#fff;color:#22302A;border:1px solid var(--line-strong);border-radius:8px;
+        padding:26px 24px;white-space:pre-wrap;font-size:.97rem;line-height:1.9;min-height:300px;box-shadow:var(--shadow)}
+      .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%) translateY(20px);
+        background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:999px;font-weight:700;font-size:.93rem;
+        opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+      .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+
+      footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+      footer .cols{display:grid;gap:14px}
+      @media(min-width:760px){footer .cols{grid-template-columns:1.2fr .8fr}}
+      footer b{color:var(--ink)}
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brandmark" href="#top">مباريات<b>ي</b></a>
+        <nav aria-label="أقسام الموقع">
+          <a href="#concours">المباريات الجارية</a>
+          <a href="#suivi">متابعة النتائج</a>
+          <a href="#salaire">حاسبة الراتب</a>
+          <a href="#cv">منشئ CV</a>
+          <a href="#lettres">الرسائل التحفيزية</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="wrap hero-in">
+        <h1>مباريات التوظيف بالمغرب، بآجالها الحقيقية وعدّاد حيّ لكل أجل</h1>
+        <p class="lead">كل مباراة مفتوحة الآن في مكان واحد: عدد المناصب، الشهادة المطلوبة، تاريخ الاختبار، والوقت المتبقي قبل إغلاق الترشيح — مع أدوات مجانية تساعدك على الترشح: حاسبة الراتب الصافي، منشئ سيرة ذاتية، ونماذج رسائل جاهزة.</p>
+        <div class="searchbar" role="search">
+          <input id="search" type="search" placeholder="ابحث: وزارة الصحة، تقني، إجازة، الرباط…" aria-label="البحث في المباريات" />
+        </div>
+        <div class="hero-grid">
+          <div class="stats" id="stats" aria-label="أرقام سريعة"></div>
+          <div class="nextbox" id="nextbox" aria-live="off"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CONCOURS DETAIL (internal page) ===================== -->
+    <div class="wrap" id="detailView" hidden></div>
+
+    <main class="wrap">
+      <!-- ===================== CONCOURS ===================== -->
+      <section id="concours">
+        <div class="sec-head">
+          <h2>المباريات المفتوحة الآن</h2>
+          <span class="sub" id="openCount"></span>
+        </div>
+        <p class="sec-note">المعطيات مأخوذة من قرارات وإعلانات رسمية منشورة على بوابة التشغيل العمومي ومواقع الإدارات المعنية (آخر تحقق: 28 نونبر 2026). قبل الترشح، راجع دائماً نص القرار الرسمي كاملاً للتأكد من التخصصات والوثائق المطلوبة.</p>
+        <div class="chips" id="filters" role="group" aria-label="تصفية حسب المستوى">
+          <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+          <button class="chip" data-filter="tech" aria-pressed="false">تقني / تكوين مهني</button>
+          <button class="chip" data-filter="bac2" aria-pressed="false">باك+2</button>
+          <button class="chip" data-filter="licence" aria-pressed="false">إجازة (باك+3)</button>
+          <button class="chip" data-filter="master" aria-pressed="false">ماستر / مهندس (باك+5)</button>
+          <button class="chip" data-filter="sante" aria-pressed="false">قطاع الصحة</button>
+        </div>
+        <div class="grid" id="cards"></div>
+        <div class="empty" id="emptyCards">لا توجد مباراة مطابقة لبحثك حالياً. جرّب كلمة أخرى أو أعد ضبط التصفية.</div>
+      </section>
+
+      <!-- ===================== SUIVI ===================== -->
+      <section id="suivi">
+        <div class="sec-head">
+          <h2>متابعة النتائج واللوائح</h2>
+        </div>
+        <p class="sec-note">مباريات أُغلق باب ترشيحها وما زالت اختباراتها أو نتائجها قيد الانتظار، والبوابات الرسمية التي تُنشر عليها اللوائح والنتائج.</p>
+        <div class="grid">
+          <article class="suivi-card">
+            <span class="badge-closed">أُغلق الترشيح — الاختبار قريب</span>
+            <h3>مباريات ولوج المراكز الجهوية لمهن التربية والتكوين — أطر المختصين 2026</h3>
+            <p class="specs">وزارة التربية الوطنية والتعليم الأولي والرياضة · <b>1795 منصباً</b> لمختصي الاقتصاد والإدارة والمختصين التربويين والاجتماعيين · أُغلق إيداع الملفات يوم 26 نونبر 2026 · <b>الاختبار الكتابي: 5 دجنبر 2026</b>. تُنشر لوائح المقبولين والنتائج على بوابة الولوج الرسمية.</p>
+            <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn primary" href="https://wolouj.men.gov.ma" target="_blank" rel="noopener">بوابة الولوج والنتائج</a>
+            </div>
+          </article>
+          <article class="suivi-card">
+            <span class="badge-closed">أُغلق الترشيح — في انتظار اللوائح</span>
+            <h3>المكتب الوطني للمطارات ONDA — توظيف 2026</h3>
+            <p class="specs">مناصب تقنية وإدارية لحاملي دبلومات باك+2 في اللوجستيك والنقل والجودة والسلامة (QHSE). تُنشر لوائح المقبولين لاجتياز الاختبارات والنتائج النهائية على بوابة التشغيل العمومي وموقع المكتب.</p>
+            <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn primary" href="https://www.emploi-public.ma" target="_blank" rel="noopener">بوابة التشغيل العمومي</a>
+            </div>
+          </article>
+        </div>
+        <div class="portals">
+          <a class="portal" href="https://www.emploi-public.ma" target="_blank" rel="noopener">
+            <span><span class="pn">بوابة التشغيل العمومي</span><br /><span class="pd">emploi-public.ma — المرجع الرسمي لجميع مباريات الدولة والجماعات</span></span>
+            <span class="arr">←</span>
+          </a>
+          <a class="portal" href="https://drh.justice.gov.ma" target="_blank" rel="noopener">
+            <span><span class="pn">مديرية الموارد البشرية — وزارة العدل</span><br /><span class="pd">drh.justice.gov.ma — الترشيح ولوائح مباريات العدل والاستدعاءات</span></span>
+            <span class="arr">←</span>
+          </a>
+          <a class="portal" href="https://www.sante.gov.ma" target="_blank" rel="noopener">
+            <span><span class="pn">وزارة الصحة والحماية الاجتماعية</span><br /><span class="pd">sante.gov.ma — الترشيح لمباريات الصحة ولوائح المقبولين</span></span>
+            <span class="arr">←</span>
+          </a>
+          <a class="portal" href="https://wolouj.men.gov.ma" target="_blank" rel="noopener">
+            <span><span class="pn">بوابة ولوج مهن التربية والتكوين</span><br /><span class="pd">wolouj.men.gov.ma — مباريات المراكز الجهوية ونتائجها</span></span>
+            <span class="arr">←</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===================== SALAIRE ===================== -->
+      <section id="salaire">
+        <div class="sec-head"><h2>الأدوات المجانية</h2></div>
+        <div class="tool">
+          <h3>حاسبة الراتب الصافي في المغرب</h3>
+          <p class="desc">احسب راتبك الصافي من الإجمالي (أو العكس) وفق النسب الجاري بها العمل في 2025–2026: اشتراك CNSS بنسبة 4,48% بسقف 6.000 درهم، وAMO بنسبة 2,26% بدون سقف، والمصاريف المهنية (35% إلى غاية 6.500 درهم إجمالي، و25% فوق ذلك، بسقف 2.916,67 درهم شهرياً)، وجدول الضريبة على الدخل الجديد بعتبة إعفاء 40.000 درهم سنوياً، مع تخفيض الأعباء العائلية (50 درهماً شهرياً لكل شخص مُعال، 6 أشخاص كحد أقصى).</p>
+          <div style="margin-bottom:16px">
+            <div class="seg" role="group" aria-label="اتجاه الحساب">
+              <button id="modeGN" aria-pressed="true">من الإجمالي إلى الصافي</button>
+              <button id="modeNG" aria-pressed="false">من الصافي إلى الإجمالي</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="salAmount" id="salAmountLabel">الراتب الإجمالي الشهري (درهم)</label>
+              <input id="salAmount" type="number" inputmode="decimal" min="0" step="50" value="10000" />
+              <div class="presets" id="salPresets">
+                <button data-v="3422.72">الحد الأدنى SMIG ‏3.422,72</button>
+                <button data-v="5000">5.000</button>
+                <button data-v="8000">8.000</button>
+                <button data-v="10000">10.000</button>
+                <button data-v="15000">15.000</button>
+                <button data-v="20000">20.000</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="salDep">الأشخاص المُعالون (الزوج(ة) غير العامل والأبناء)</label>
+              <select id="salDep">
+                <option value="0">0 — أعزب بدون مُعالين</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6 فأكثر</option>
+              </select>
+              <div class="hint">كل شخص مُعال يخفّض الضريبة على الدخل بـ 50 درهماً شهرياً.</div>
+            </div>
+            <div class="field">
+              <label for="salCimr">التقاعد التكميلي CIMR (اختياري، حسب الشركة)</label>
+              <select id="salCimr">
+                <option value="0">بدون تقاعد تكميلي</option>
+                <option value="0.03">3%</option>
+                <option value="0.045">4,5%</option>
+                <option value="0.06">6%</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-box" id="salResult" aria-live="polite"></div>
+          <p class="fineprint">تقدير تقريبي لأجير في القطاع الخاص بالوضعية العامة، بدون تعويضات معفاة وبدون اقتطاعات خاصة. المصاريف المهنية لا تُقتطع من راتبك: تُخصم فقط من الوعاء الخاضع للضريبة. للوظيفة العمومية نظام اقتطاعات مختلف (CMR بدل CNSS).</p>
+        </div>
+      </section>
+
+      <!-- ===================== CV ===================== -->
+      <section id="cv">
+        <div class="tool">
+          <h3>منشئ السيرة الذاتية</h3>
+          <p class="desc">املأ معلوماتك وشاهد سيرتك تُبنى مباشرة، ثم حمّلها كملف جاهز للطباعة والإرسال. كل شيء يتم داخل متصفحك — لا تُرسل أي بيانات إلى أي خادم.</p>
+          <div class="cv-layout">
+            <div>
+              <div class="form-grid">
+                <div class="field"><label for="cvName">الاسم الكامل</label><input id="cvName" type="text" placeholder="مثال: سارة بنعلي" /></div>
+                <div class="field"><label for="cvRole">المسمى المهني</label><input id="cvRole" type="text" placeholder="مثال: تقنية في التدبير والمحاسبة" /></div>
+                <div class="field"><label for="cvPhone">الهاتف</label><input id="cvPhone" type="tel" placeholder="06 XX XX XX XX" /></div>
+                <div class="field"><label for="cvEmail">البريد الإلكتروني</label><input id="cvEmail" type="email" placeholder="name@email.com" /></div>
+                <div class="field"><label for="cvCity">المدينة</label><input id="cvCity" type="text" placeholder="مثال: الدار البيضاء" /></div>
+                <div class="field"><label for="cvSkills">المهارات (افصل بينها بفاصلة)</label><input id="cvSkills" type="text" placeholder="Excel، Word، المحاسبة، التواصل…" /></div>
+                <div class="field" style="grid-column:1/-1"><label for="cvSummary">نبذة مختصرة</label><textarea id="cvSummary" placeholder="جملتان أو ثلاث عن مسارك وما تبحث عنه…"></textarea></div>
+                <div class="field" style="grid-column:1/-1"><label for="cvLangs">اللغات (افصل بينها بفاصلة)</label><input id="cvLangs" type="text" placeholder="العربية (اللغة الأم)، الفرنسية (جيد)، الإنجليزية (متوسط)" /></div>
+              </div>
+              <div class="field" style="margin-top:16px">
+                <label>الخبرات المهنية والتدريبات</label>
+                <div class="dynlist" id="cvExpList"></div>
+                <button class="btn ghost addbtn" id="cvAddExp" type="button">+ إضافة خبرة</button>
+              </div>
+              <div class="field" style="margin-top:16px">
+                <label>التكوين والشواهد</label>
+                <div class="dynlist" id="cvEduList"></div>
+                <button class="btn ghost addbtn" id="cvAddEdu" type="button">+ إضافة شهادة</button>
+              </div>
+            </div>
+            <div>
+              <div class="cv-preview" id="cvPreview" aria-live="polite"></div>
+              <div class="tool-actions">
+                <button class="btn primary" id="cvDownload" type="button">تحميل السيرة الذاتية</button>
+              </div>
+              <p class="fineprint">يُحمَّل ملف HTML يفتح في أي متصفح ويمكن طباعته أو حفظه PDF من المتصفح قبل إرفاقه بملف ترشيحك.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LETTRES ===================== -->
+      <section id="lettres">
+        <div class="tool">
+          <h3>نماذج الرسالة التحفيزية والطلب الخطي</h3>
+          <p class="desc">صيغتان مطلوبتان في أغلب ملفات الترشيح: رسالة تحفيزية تبرز دوافعك وكفاءاتك، وطلب خطي رسمي للمشاركة في المباراة. املأ الخانات وستتولد الرسالة كاملة باسمك والمباراة التي تستهدفها.</p>
+          <div style="margin-bottom:16px">
+            <div class="seg" role="group" aria-label="نوع الرسالة">
+              <button id="ltMotiv" aria-pressed="true">رسالة تحفيزية</button>
+              <button id="ltDemande" aria-pressed="false">طلب خطي للمشاركة</button>
+            </div>
+          </div>
+          <div class="cv-layout">
+            <div class="form-grid" style="align-content:start">
+              <div class="field"><label for="ltName">الاسم الكامل</label><input id="ltName" type="text" placeholder="الاسم والنسب" /></div>
+              <div class="field"><label for="ltCity">المدينة</label><input id="ltCity" type="text" placeholder="مثال: برشيد" /></div>
+              <div class="field"><label for="ltPhone">الهاتف</label><input id="ltPhone" type="tel" placeholder="06 XX XX XX XX" /></div>
+              <div class="field"><label for="ltEmail">البريد الإلكتروني</label><input id="ltEmail" type="email" placeholder="name@email.com" /></div>
+              <div class="field"><label for="ltDiploma">الشهادة والتخصص</label><input id="ltDiploma" type="text" placeholder="مثال: الإجازة في العلوم الاقتصادية والتدبير" /></div>
+              <div class="field"><label for="ltOrg">الجهة المنظمة للمباراة</label><input id="ltOrg" type="text" placeholder="مثال: وزارة الصحة والحماية الاجتماعية" /></div>
+              <div class="field" style="grid-column:1/-1"><label for="ltPost">المنصب / المباراة المستهدفة</label><input id="ltPost" type="text" placeholder="مثال: متصرف من الدرجة الثالثة (السلم 10)" /></div>
+              <div class="field" style="grid-column:1/-1"><label for="ltSkills">كفاءات أو خبرة تريد إبرازها (اختياري)</label><textarea id="ltSkills" placeholder="مثال: تجربة سنتين في التدبير الإداري، إتقان الإعلاميات المكتبية والتواصل بالعربية والفرنسية…"></textarea></div>
+            </div>
+            <div>
+              <div class="letter-preview" id="ltPreview" aria-live="polite"></div>
+              <div class="tool-actions">
+                <button class="btn primary" id="ltCopy" type="button">نسخ النص</button>
+                <button class="btn ghost" id="ltDownload" type="button">تحميل كملف نصي</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap cols">
+        <div>
+          <b>مبارياتي</b> — دليل مستقل يجمع إعلانات مباريات التوظيف بالمغرب وأدوات مجانية للمترشحين.
+          جميع الآجال والمناصب منقولة من الإعلانات الرسمية المنشورة، ويبقى نص قرار كل مباراة على بوابة التشغيل العمومي هو المرجع الوحيد الملزم.
+        </div>
+        <div>
+          آخر تحديث للبيانات: <b>28 نونبر 2026</b>.<br />
+          تأكد دائماً من آخر أجل ومن الوثائق المطلوبة في الإعلان الرسمي قبل إيداع ملفك.
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(s, r){ return (r||document).querySelector(s); };
+      var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+      function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+      function fmt(n, dec){
+        dec = (dec==null?2:dec);
+        var parts = Number(n).toFixed(dec).split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return dec ? parts.join(",") : parts[0];
+      }
+      var toastTimer = null;
+      function toast(msg){
+        var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+      }
+      function download(name, content, type){
+        var blob = new Blob([content], {type: type || "text/plain;charset=utf-8"});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a"); a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+      }
+
+      /* ================= CONCOURS DATA (verified 28 Nov 2026) ================= */
+      var CONCOURS = [
+        {
+          org:"الجماعات الترابية — عدة أقاليم",
+          title:"مباريات توظيف بالجماعات الترابية: تقنيون ومهندسون وأطر صحية",
+          posts:38, diploma:"حسب المنصب: تقني، تقني متخصص، إجازة، طب…",
+          levels:["tech","bac2","licence","master","sante"],
+          specs:"مناصب موزعة على جماعات بعدة أقاليم (شيشاوة، جرسيف، برشيد، بولمان، الصويرة، القنيطرة، اليوسفية…) في الإعلاميات والشبكات والهندسة المدنية والتمريض والصحة والبيئة وسياقة العربات والآليات. الآجال متدرجة حسب كل جماعة: 30 نونبر، ثم 4 و6 و11 و20 دجنبر 2026.",
+          deadline:"2026-11-30T16:30:00+01:00", deadlineLabel:"أقرب أجل: الاثنين 30 نونبر 2026 — 16:30",
+          exam:"تُحدد في إعلان كل جماعة",
+          apply:"https://www.emploi-public.ma", applyLabel:"بوابة التشغيل العمومي",
+          source:"https://alwadifa.org/concours-collectivites-territoriales-38-postes-2026/"
+        },
+        {
+          org:"وزارة العدل",
+          title:"توظيف 90 محرراً قضائياً من الدرجة الرابعة (السلم 8)",
+          posts:90, diploma:"شهادة أو دبلوم التقني (مؤسسات التكوين المهني)",
+          levels:["tech"],
+          specs:"40 منصباً: كتابة الإدارة أو مساعد إداري (تخصص التدبير) · 50 منصباً: إصلاح الآلات ذات المحرك، ميكانيك السيارات أو مرشد في تعليم السياقة (مع رخصة سياقة من صنف B). السن: من 18 إلى 40 سنة. الترشيح في مركز واحد فقط.",
+          deadline:"2026-12-02T16:30:00+01:00", deadlineLabel:"الأربعاء 2 دجنبر 2026 — 16:30",
+          exam:"الأحد 31 يناير 2027 — مراكز بمختلف مدن المملكة",
+          apply:"https://drh.justice.gov.ma", applyLabel:"التسجيل: drh.justice.gov.ma",
+          source:"https://alwadifa-maroc.com/offre/show/id/23843"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف أطباء من الدرجة الأولى",
+          posts:10, diploma:"دكتوراه في الطب أو ما يعادلها",
+          levels:["master","sante"],
+          specs:"يتم التعيين بالإدارات والمؤسسات الاستشفائية التابعة للوزارة بمختلف جهات المملكة.",
+          deadline:"2026-12-10T16:30:00+01:00", deadlineLabel:"الخميس 10 دجنبر 2026 — 16:30",
+          exam:"الأحد 13 دجنبر 2026",
+          apply:"https://www.sante.gov.ma", applyLabel:"موقع الوزارة: sante.gov.ma",
+          source:"https://emploi.wa-difa.com/blog/%d9%85%d8%a8%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-2026-2027/"
+        },
+        {
+          org:"الوكالة الوطنية للسلامة الطرقية (NARSA)",
+          title:"توظيف 87 تقنياً من الدرجة الثالثة (السلم 9)",
+          posts:87, diploma:"دبلوم التقني المتخصص (باك+2)",
+          levels:["bac2"],
+          specs:"النقل واللوجستيك: 74 منصباً · ميكانيك السيارات: 6 · المالية والمحاسبة: 6 · إلكتروميكانيك الأنظمة الآلية: 1. السن: من 18 إلى 40 سنة. تنبيه الإعلان: لا يُعتد بشهادة النجاح عوض دبلوم التقني المتخصص.",
+          deadline:"2026-12-11T16:30:00+01:00", deadlineLabel:"الجمعة 11 دجنبر 2026 — 16:30",
+          exam:"الأحد 20 دجنبر 2026 — الرباط ومدن أخرى عند الاقتضاء",
+          apply:"https://www.emploi-public.ma", applyLabel:"الإيداع عبر بوابة التشغيل العمومي",
+          source:"https://www.narsa.ma"
+        },
+        {
+          org:"المجموعة الصحية الترابية فاس–مكناس",
+          title:"توظيف ممرضين وتقنيي الصحة من الدرجة الأولى",
+          posts:199, diploma:"إجازة ISPITS أو دبلوم الطور الأول للدراسات شبه الطبية",
+          levels:["licence","sante"],
+          specs:"ممرض متعدد التخصصات: 84 منصباً، إضافة إلى تقنيي الأشعة (8) والمختبر (7) والحمية والتغذية وصيانة المعدات الطبية والإحصائيات الصحية وتخصصات أخرى. السن: من 18 إلى 45 سنة. الترشيح حصرياً عبر موقع المجموعة.",
+          deadline:"2026-12-11T16:30:00+01:00", deadlineLabel:"الجمعة 11 دجنبر 2026 — 16:30",
+          exam:"الأحد 13 دجنبر 2026 — كلية الطب والصيدلة بفاس ومراكز أخرى",
+          apply:"https://www.gst-fm.ma", applyLabel:"التسجيل: gst-fm.ma",
+          source:"https://alwadifa-maroc.com/offre/show/id/23902"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف مهندسي الدولة من الدرجة الأولى (السلم 11)",
+          posts:20, diploma:"دبلوم مهندس دولة أو ما يعادله",
+          levels:["master"],
+          specs:"مناصب هندسية بمصالح الوزارة والمؤسسات التابعة لها، حسب التخصصات المحددة في قرار المباراة.",
+          deadline:"2026-12-28T16:30:00+01:00", deadlineLabel:"الاثنين 28 دجنبر 2026 — 16:30",
+          exam:"الأحد 10 يناير 2027",
+          apply:"https://www.sante.gov.ma", applyLabel:"موقع الوزارة: sante.gov.ma",
+          source:"https://emploi.wa-difa.com/blog/%d9%85%d8%a8%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-2026-2027/"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف 100 متصرف من الدرجة الثانية (السلم 11)",
+          posts:100, diploma:"الماستر أو الماستر المتخصص أو ما يعادله",
+          levels:["master"],
+          specs:"العلوم الإدارية والمالية: 50 منصباً · قانون المنازعات: 20 · الافتحاص ومراقبة التسيير: 15 · والباقي في تخصصات إدارية ولوجستيكية وتواصلية. رمز الإعلان: C 44901/26. السن: من 18 إلى 45 سنة.",
+          deadline:"2026-12-31T16:30:00+01:00", deadlineLabel:"الخميس 31 دجنبر 2026 — 16:30",
+          exam:"الأحد 17 يناير 2027 — مراكز جهوية",
+          apply:"https://www.sante.gov.ma", applyLabel:"موقع الوزارة: sante.gov.ma",
+          source:"https://www.tawjihweb.com/ar/concours/ministere-de-la-sante-et-de-la-protection-sociale-recrutement/"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف 70 متصرفاً من الدرجة الثالثة (السلم 10)",
+          posts:70, diploma:"الإجازة أو الإجازة المهنية (باك+3)",
+          levels:["licence"],
+          specs:"العلوم القانونية: 30 منصباً · العلوم الاقتصادية والتدبير: 30 · اللغات والتواصل: 10. رمز الإعلان: C 44892/26. السن: من 18 إلى 45 سنة. ملف الترشيح: الدبلوم + البطاقة الوطنية، إلكترونياً عبر موقع الوزارة.",
+          deadline:"2027-01-13T16:30:00+01:00", deadlineLabel:"الأربعاء 13 يناير 2027 — 16:30",
+          exam:"الأحد 31 يناير 2027",
+          apply:"https://application.sante.gov.ma/concours", applyLabel:"بوابة ترشيحات وزارة الصحة: application.sante.gov.ma",
+          source:"https://www.tawjihweb.com/ar/concours/ministere-de-la-sante-et-de-la-protection-sociale-recrutement/"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف تقنيين من الدرجة الرابعة (السلم 8)",
+          posts:120, diploma:"دبلوم تقني أو تقني متخصص حسب التخصص (راجع القرار)",
+          levels:["tech","bac2","sante"],
+          specs:"تخصصات تقنية مساعدة مرتبطة بالوظائف الصحية والإدارية بالمؤسسات التابعة للوزارة، موزعة حسب قرار المباراة.",
+          deadline:"2027-01-28T16:30:00+01:00", deadlineLabel:"الخميس 28 يناير 2027 — 16:30",
+          exam:"الأحد 14 فبراير 2027",
+          apply:"https://www.sante.gov.ma", applyLabel:"موقع الوزارة: sante.gov.ma",
+          source:"https://emploi.wa-difa.com/blog/%d9%85%d8%a8%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-2026-2027/"
+        },
+        {
+          org:"وزارة الصحة والحماية الاجتماعية",
+          title:"توظيف مساعدين تقنيين من الدرجة الثانية",
+          posts:160, diploma:"شهادة التأهيل المهني أو ما يعادلها (راجع القرار)",
+          levels:["tech","sante"],
+          specs:"مناصب مساعدة تقنية بالإدارات والمؤسسات الاستشفائية التابعة للوزارة، حسب التخصصات والمراكز المحددة في قرار المباراة.",
+          deadline:"2027-01-28T16:30:00+01:00", deadlineLabel:"الخميس 28 يناير 2027 — 16:30",
+          exam:"الأحد 14 فبراير 2027",
+          apply:"https://www.sante.gov.ma", applyLabel:"موقع الوزارة: sante.gov.ma",
+          source:"https://emploi.wa-difa.com/blog/%d9%85%d8%a8%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88%d8%b2%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b5%d8%ad%d8%a9-2026-2027/"
+        }
+      ];
+
+      /* ================= FULL ANNOUNCEMENT DETAILS (shown on the internal detail page) ================= */
+      var DOCS_SANTE = [
+        "استمارة الترشيح الإلكترونية عبر بوابة ترشيحات وزارة الصحة والحماية الاجتماعية",
+        "نسخة من الدبلوم المطلوب (أو شهادة المعادلة بالنسبة للشواهد المسلمة من الخارج)",
+        "نسخة من بطاقة التعريف الوطنية الإلكترونية",
+        "السيرة الذاتية للمترشح"
+      ];
+      var DETAILS = [
+        { /* الجماعات الترابية */
+          specialties:[
+            ["مناصب تقنية: الإعلاميات والشبكات، الهندسة المدنية، التعمير والبيئة", ""],
+            ["مناصب صحية: التمريض وتقنيات الصحة", ""],
+            ["سياقة العربات والآليات الثقيلة", ""],
+            ["مناصب إدارية وأطر أخرى حسب حاجيات كل جماعة", ""]
+          ],
+          specNote:"المجموع المعلن 38 منصباً موزعة على جماعات بعدة أقاليم (شيشاوة، جرسيف، برشيد، بولمان، الصويرة، القنيطرة، اليوسفية وغيرها). توزيع المناصب والتخصصات يختلف من جماعة لأخرى، وهو مفصّل في إعلان كل جماعة على حدة على بوابة التشغيل العمومي.",
+          conditions:[
+            "الدبلوم المطلوب يختلف حسب المنصب: شهادة تقني، أو تقني متخصص، أو الإجازة، أو دبلوم في الطب أو الصحة… وفق ما ينص عليه إعلان كل جماعة",
+            "شروط السن وأي شروط خاصة (كرخصة السياقة لمناصب سياقة العربات والآليات) محددة في إعلان كل جماعة على حدة",
+            "يترشح كل مترشح للإعلان والمنصب المناسبين لدبلومه وتخصصه"
+          ],
+          docs:[
+            "استمارة الترشيح الإلكترونية عبر بوابة التشغيل العمومي",
+            "نسخة من الدبلوم أو الشهادة المطلوبة للمنصب المترشح له",
+            "نسخة من بطاقة التعريف الوطنية الإلكترونية",
+            "السيرة الذاتية للمترشح",
+            "وثائق إضافية حسب المنصب (رخصة السياقة، شواهد الخبرة…) كما هو محدد في إعلان كل جماعة"
+          ],
+          steps:[
+            "اختيار إعلان الجماعة المناسبة من بوابة التشغيل العمومي وقراءة شروطه وتخصصاته كاملة",
+            "إيداع ملف الترشيح إلكترونياً قبل أجل الجماعة المعنية — الآجال متدرجة: 30 نونبر، ثم 4 و6 و11 و20 دجنبر 2026 حسب الجماعة",
+            "دراسة الملفات من طرف الجماعة المعنية ونشر لوائح المدعوين لاجتياز الاختبارات",
+            "اجتياز الاختبارات (كتابية، وشفوية أو تطبيقية حسب المنصب) ثم نشر النتائج النهائية"
+          ]
+        },
+        { /* وزارة العدل — محررون قضائيون */
+          specialties:[
+            ["كتابة الإدارة أو مساعد إداري — تخصص التدبير", "40 منصباً"],
+            ["إصلاح الآلات ذات المحرك، ميكانيك السيارات، أو مرشد في تعليم السياقة", "50 منصباً"]
+          ],
+          conditions:[
+            "السن: من 18 إلى 40 سنة",
+            "حاصل على شهادة أو دبلوم التقني مسلم من إحدى مؤسسات التكوين المهني، في أحد التخصصات المطلوبة",
+            "رخصة سياقة من صنف B بالنسبة لتخصصات ميكانيك السيارات وتعليم السياقة",
+            "الترشيح في مركز واحد فقط من مراكز إجراء المباراة"
+          ],
+          docs:[
+            "استمارة الترشيح الإلكترونية عبر بوابة مديرية الموارد البشرية لوزارة العدل",
+            "نسخة من دبلوم التقني في التخصص المطلوب",
+            "نسخة من بطاقة التعريف الوطنية الإلكترونية",
+            "نسخة من رخصة السياقة من صنف B بالنسبة للتخصصات المعنية بها"
+          ],
+          steps:[
+            "التسجيل الإلكتروني وإيداع ملف الترشيح قبل الأربعاء 2 دجنبر 2026 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبار الكتابي على بوابة مديرية الموارد البشرية",
+            "الاختبار الكتابي: الأحد 31 يناير 2027، بمراكز في مختلف مدن المملكة",
+            "اختبارات شفوية أو تطبيقية للناجحين في الكتابي، ثم الإعلان عن النتائج النهائية"
+          ]
+        },
+        { /* وزارة الصحة — أطباء */
+          specialties:[
+            ["أطباء من الدرجة الأولى — التعيين بالإدارات والمؤسسات الاستشفائية التابعة للوزارة بمختلف جهات المملكة", "10 مناصب"]
+          ],
+          conditions:[
+            "حاصل على دكتوراه في الطب أو شهادة معترف بمعادلتها",
+            "استيفاء الشروط العامة للتوظيف كما هي محددة في قرار فتح المباراة المنشور بموقع الوزارة"
+          ],
+          docs: DOCS_SANTE,
+          steps:[
+            "إيداع الترشيح إلكترونياً عبر بوابة ترشيحات الوزارة قبل الخميس 10 دجنبر 2026 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبار",
+            "الاختبار: الأحد 13 دجنبر 2026",
+            "نشر النتائج النهائية وتعيين الناجحين بالمؤسسات الاستشفائية المعنية"
+          ]
+        },
+        { /* NARSA */
+          specialties:[
+            ["النقل واللوجستيك", "74 منصباً"],
+            ["ميكانيك السيارات", "6 مناصب"],
+            ["المالية والمحاسبة", "6 مناصب"],
+            ["إلكتروميكانيك الأنظمة الآلية", "منصب واحد"]
+          ],
+          conditions:[
+            "السن: من 18 إلى 40 سنة",
+            "حاصل على دبلوم التقني المتخصص (باك+2) في أحد التخصصات المطلوبة",
+            "تنبيه صريح في الإعلان: لا يُعتد بشهادة النجاح عوض دبلوم التقني المتخصص — يجب الإدلاء بالدبلوم نفسه"
+          ],
+          docs:[
+            "إيداع إلكتروني حصري لملف الترشيح عبر بوابة التشغيل العمومي",
+            "نسخة من دبلوم التقني المتخصص في التخصص المطلوب",
+            "نسخة من بطاقة التعريف الوطنية الإلكترونية",
+            "السيرة الذاتية للمترشح"
+          ],
+          steps:[
+            "إيداع ملف الترشيح عبر بوابة التشغيل العمومي قبل الجمعة 11 دجنبر 2026 على الساعة 16:30",
+            "دراسة الملفات ونشر لوائح المقبولين لاجتياز الاختبار الكتابي",
+            "الاختبار الكتابي: الأحد 20 دجنبر 2026، بالرباط ومدن أخرى عند الاقتضاء",
+            "اختبار شفوي للناجحين في الكتابي، ثم الإعلان عن النتائج النهائية"
+          ]
+        },
+        { /* المجموعة الصحية الترابية فاس–مكناس */
+          specialties:[
+            ["ممرض متعدد التخصصات", "84 منصباً"],
+            ["تقني الأشعة", "8 مناصب"],
+            ["تقني المختبر", "7 مناصب"],
+            ["الحمية والتغذية", ""],
+            ["صيانة المعدات الطبية", ""],
+            ["الإحصائيات الصحية وتخصصات أخرى", ""]
+          ],
+          specNote:"التوزيع الكامل لباقي التخصصات (ليصل المجموع إلى 199 منصباً) مضمّن في قرار المباراة المنشور بموقع المجموعة.",
+          conditions:[
+            "السن: من 18 إلى 45 سنة",
+            "حاصل على إجازة المعاهد العليا للمهن التمريضية وتقنيات الصحة (ISPITS) أو دبلوم الطور الأول للدراسات شبه الطبية، في التخصص المطلوب",
+            "الترشيح حصرياً عبر الموقع الإلكتروني للمجموعة الصحية الترابية فاس–مكناس"
+          ],
+          docs:[
+            "استمارة الترشيح الإلكترونية عبر موقع المجموعة الصحية الترابية فاس–مكناس",
+            "نسخة من الدبلوم المطلوب في التخصص المترشح له",
+            "نسخة من بطاقة التعريف الوطنية الإلكترونية",
+            "السيرة الذاتية للمترشح"
+          ],
+          steps:[
+            "التسجيل وإيداع ملف الترشيح عبر موقع المجموعة قبل الجمعة 11 دجنبر 2026 على الساعة 16:30",
+            "نشر لوائح المقبولين لاجتياز الاختبار",
+            "الاختبار: الأحد 13 دجنبر 2026، بكلية الطب والصيدلة بفاس ومراكز أخرى عند الاقتضاء",
+            "نشر النتائج النهائية والتعيين بالمؤسسات الصحية التابعة للمجموعة بجهة فاس–مكناس"
+          ]
+        },
+        { /* وزارة الصحة — مهندسو الدولة */
+          specialties:[
+            ["مهندسو دولة من الدرجة الأولى (السلم 11) — بمصالح الوزارة والمؤسسات التابعة لها، حسب التخصصات المحددة في قرار المباراة", "20 منصباً"]
+          ],
+          conditions:[
+            "حاصل على دبلوم مهندس دولة أو شهادة معترف بمعادلتها",
+            "التخصصات الهندسية المقبولة محددة في قرار فتح المباراة المنشور بموقع الوزارة"
+          ],
+          docs: DOCS_SANTE,
+          steps:[
+            "إيداع الترشيح إلكترونياً قبل الاثنين 28 دجنبر 2026 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبارات",
+            "الاختبار: الأحد 10 يناير 2027",
+            "نشر النتائج النهائية وتعيين الناجحين"
+          ]
+        },
+        { /* وزارة الصحة — متصرفون الدرجة الثانية */
+          specialties:[
+            ["العلوم الإدارية والمالية", "50 منصباً"],
+            ["قانون المنازعات", "20 منصباً"],
+            ["الافتحاص ومراقبة التسيير", "15 منصباً"],
+            ["تخصصات إدارية ولوجستيكية وتواصلية أخرى", "15 منصباً"]
+          ],
+          conditions:[
+            "السن: من 18 إلى 45 سنة",
+            "حاصل على الماستر أو الماستر المتخصص أو شهادة معترف بمعادلتها، في أحد التخصصات المطلوبة",
+            "رمز إعلان المباراة: C 44901/26"
+          ],
+          docs: DOCS_SANTE,
+          steps:[
+            "إيداع الترشيح إلكترونياً عبر بوابة ترشيحات الوزارة قبل الخميس 31 دجنبر 2026 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبارات",
+            "الاختبار: الأحد 17 يناير 2027، بمراكز جهوية",
+            "نشر النتائج النهائية وتعيين الناجحين"
+          ]
+        },
+        { /* وزارة الصحة — متصرفون الدرجة الثالثة */
+          specialties:[
+            ["العلوم القانونية", "30 منصباً"],
+            ["العلوم الاقتصادية والتدبير", "30 منصباً"],
+            ["اللغات والتواصل", "10 مناصب"]
+          ],
+          conditions:[
+            "السن: من 18 إلى 45 سنة",
+            "حاصل على الإجازة أو الإجازة المهنية (باك+3) في أحد التخصصات المطلوبة",
+            "رمز إعلان المباراة: C 44892/26"
+          ],
+          docs:[
+            "ملف ترشيح إلكتروني مبسّط يتكون من وثيقتين فقط: نسخة من الدبلوم، ونسخة من بطاقة التعريف الوطنية الإلكترونية",
+            "يُودع الملف عبر بوابة ترشيحات وزارة الصحة (application.sante.gov.ma) قبل آخر أجل"
+          ],
+          steps:[
+            "إيداع ملف الترشيح إلكترونياً قبل الأربعاء 13 يناير 2027 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبار الكتابي",
+            "الاختبار الكتابي: الأحد 31 يناير 2027",
+            "اختبار شفوي للناجحين في الكتابي، ثم النتائج النهائية"
+          ]
+        },
+        { /* وزارة الصحة — تقنيون الدرجة الرابعة */
+          specialties:[
+            ["تخصصات تقنية مساعدة مرتبطة بالوظائف الصحية والإدارية بالمؤسسات التابعة للوزارة، موزعة حسب قرار المباراة", "120 منصباً"]
+          ],
+          conditions:[
+            "حاصل على دبلوم تقني أو تقني متخصص، حسب التخصص المطلوب في قرار المباراة",
+            "التوزيع حسب المراكز والتخصصات مضمّن في قرار فتح المباراة المنشور بموقع الوزارة"
+          ],
+          docs: DOCS_SANTE,
+          steps:[
+            "إيداع الترشيح إلكترونياً قبل الخميس 28 يناير 2027 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبارات",
+            "الاختبار: الأحد 14 فبراير 2027",
+            "نشر النتائج النهائية وتعيين الناجحين"
+          ]
+        },
+        { /* وزارة الصحة — مساعدون تقنيون */
+          specialties:[
+            ["مناصب مساعدة تقنية بالإدارات والمؤسسات الاستشفائية التابعة للوزارة، حسب التخصصات والمراكز المحددة في قرار المباراة", "160 منصباً"]
+          ],
+          conditions:[
+            "حاصل على شهادة التأهيل المهني أو ما يعادلها، حسب ما ينص عليه قرار المباراة",
+            "التخصصات والمراكز المعنية مضمّنة في قرار فتح المباراة المنشور بموقع الوزارة"
+          ],
+          docs: DOCS_SANTE,
+          steps:[
+            "إيداع الترشيح إلكترونياً قبل الخميس 28 يناير 2027 على الساعة 16:30",
+            "نشر لوائح المترشحين المقبولين لاجتياز الاختبارات",
+            "الاختبار: الأحد 14 فبراير 2027",
+            "نشر النتائج النهائية وتعيين الناجحين"
+          ]
+        }
+      ];
+      CONCOURS.forEach(function(c, i){ if (DETAILS[i]) c.detail = DETAILS[i]; });
+
+      var activeFilter = "all", query = "";
+      var cardsEl = $("#cards");
+
+      function remainParts(ms){
+        if (ms <= 0) return null;
+        var s = Math.floor(ms/1000);
+        return { d: Math.floor(s/86400), h: Math.floor(s%86400/3600), m: Math.floor(s%3600/60), s: s%60 };
+      }
+      function remainText(ms){
+        var p = remainParts(ms); if(!p) return "انتهى أجل الترشيح";
+        var out = "بقي ";
+        if (p.d > 0) out += p.d + (p.d===1?" يوم":" أيام");
+        if (p.d > 0 && p.h > 0) out += " و";
+        if (p.h > 0) out += p.h + (p.h===1?" ساعة":" ساعات");
+        if (p.d === 0 && p.h === 0) out += p.m + " دقيقة";
+        return out;
+      }
+      function remainClass(ms){
+        if (ms <= 0) return "done";
+        if (ms <= 3*864e5) return "urgent";
+        if (ms <= 7*864e5) return "soon";
+        return "";
+      }
+      function cardHTML(c, idx){
+        return '<article class="card" data-idx="'+idx+'">'
+          + '<div class="org">'+esc(c.org)+'</div>'
+          + '<h3><a href="#/concours/'+idx+'">'+esc(c.title)+'</a></h3>'
+          + '<div class="meta"><span class="tag posts">'+fmt(c.posts,0)+' منصباً</span><span class="tag">'+esc(c.diploma)+'</span></div>'
+          + '<p class="specs">'+esc(c.specs)+'</p>'
+          + '<div class="deadline"><div class="row"><span class="lbl">آخر أجل للترشيح</span><span class="date">'+esc(c.deadlineLabel)+'</span></div>'
+          + '<span class="remain" data-remain="'+idx+'"><span class="dot"></span><span class="rt"></span></span>'
+          + '<div class="examline">تاريخ المباراة: '+esc(c.exam)+'</div></div>'
+          + '<div class="actions"><a class="btn primary" href="#/concours/'+idx+'">عرض تفاصيل الإعلان والترشيح</a></div>'
+          + '</article>';
+      }
+      function renderCards(){
+        var now = Date.now();
+        var visible = [];
+        CONCOURS.forEach(function(c, i){
+          var okF = activeFilter==="all" || c.levels.indexOf(activeFilter) >= 0;
+          var hay = (c.org+" "+c.title+" "+c.specs+" "+c.diploma).toLowerCase();
+          var okQ = !query || hay.indexOf(query) >= 0;
+          if (okF && okQ) visible.push(i);
+        });
+        cardsEl.innerHTML = visible.map(function(i){ return cardHTML(CONCOURS[i], i); }).join("");
+        $("#emptyCards").style.display = visible.length ? "none" : "block";
+        updateRemains();
+      }
+      function updateRemains(){
+        var now = Date.now();
+        $$("[data-remain]").forEach(function(el){
+          var c = CONCOURS[Number(el.getAttribute("data-remain"))];
+          var ms = new Date(c.deadline).getTime() - now;
+          el.className = "remain " + remainClass(ms);
+          el.querySelector(".rt").textContent = remainText(ms);
+        });
+        renderNext(now);
+      }
+      function renderNext(now){
+        var upcoming = CONCOURS.filter(function(c){ return new Date(c.deadline).getTime() > now; })
+          .sort(function(a,b){ return new Date(a.deadline) - new Date(b.deadline); });
+        var box = $("#nextbox");
+        if (!upcoming.length){ box.innerHTML = '<div class="k">أقرب أجل قادم</div><div class="t">لا توجد آجال قادمة في القائمة الحالية</div>'; return; }
+        var c = upcoming[0];
+        var p = remainParts(new Date(c.deadline).getTime() - now) || {d:0,h:0,m:0,s:0};
+        box.innerHTML = '<div class="k">أقرب أجل — '+esc(c.org)+'</div>'
+          + '<div class="t">'+esc(c.title)+'</div>'
+          + '<div class="countbig">'
+          + '<div class="cell"><div class="n">'+p.d+'</div><div class="u">يوم</div></div>'
+          + '<div class="cell"><div class="n">'+p.h+'</div><div class="u">ساعة</div></div>'
+          + '<div class="cell"><div class="n">'+p.m+'</div><div class="u">دقيقة</div></div>'
+          + '<div class="cell"><div class="n">'+p.s+'</div><div class="u">ثانية</div></div>'
+          + '</div>';
+      }
+      function renderStats(){
+        var now = Date.now();
+        var open = CONCOURS.filter(function(c){ return new Date(c.deadline).getTime() > now; });
+        var total = open.reduce(function(a,c){ return a + c.posts; }, 0);
+        $("#stats").innerHTML =
+            '<div class="stat"><div class="n">'+open.length+'</div><div class="l">مباراة مفتوحة الآن</div></div>'
+          + '<div class="stat"><div class="n">'+fmt(total,0)+'</div><div class="l">منصباً معلناً في هذه القائمة</div></div>'
+          + '<div class="stat"><div class="n">3</div><div class="l">أدوات مجانية: راتب، CV، رسائل</div></div>';
+        $("#openCount").textContent = "— " + open.length + " مباريات · " + fmt(total,0) + " منصباً";
+      }
+      $$("#filters .chip").forEach(function(ch){
+        ch.addEventListener("click", function(){
+          $$("#filters .chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+          ch.setAttribute("aria-pressed","true");
+          activeFilter = ch.getAttribute("data-filter");
+          renderCards();
+        });
+      });
+      $("#search").addEventListener("input", function(e){
+        query = e.target.value.trim().toLowerCase();
+        renderCards();
+      });
+      renderStats(); renderCards();
+      setInterval(updateRemains, 1000);
+
+      /* ================= INTERNAL DETAIL PAGE (hash routing) ================= */
+      function domainOf(url){
+        var m = /^[a-z][a-z0-9+.-]*:\/\/([^\/:?#]+)/i.exec(url || "");
+        return m ? m[1].replace(/^www\./, "") : (url || "");
+      }
+      function listHTML(items, tag){
+        return "<" + tag + ">" + items.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</" + tag + ">";
+      }
+      function detailHTML(c, idx){
+        var d = c.detail || {};
+        var h = '<a class="backlink" href="#concours">→ العودة إلى جميع المباريات</a>'
+          + '<div class="d-org">' + esc(c.org) + '</div>'
+          + '<h1 class="d-title">' + esc(c.title) + '</h1>'
+          + '<div class="meta"><span class="tag posts">' + fmt(c.posts, 0) + ' منصباً</span>'
+          + '<span class="tag">' + esc(c.diploma) + '</span></div>'
+          + '<div class="d-grid"><div class="d-main">'
+          + '<div class="d-sec"><h2>تقديم الإعلان</h2><p>' + esc(c.specs) + '</p></div>';
+        if (d.specialties && d.specialties.length){
+          h += '<div class="d-sec"><h2>المناصب والتخصصات</h2><table class="spec">'
+            + d.specialties.map(function(s){
+                return '<tr><td>' + esc(s[0]) + '</td><td class="n">' + esc(s[1] || "") + '</td></tr>';
+              }).join("")
+            + '</table>'
+            + (d.specNote ? '<p class="d-note">' + esc(d.specNote) + '</p>' : '')
+            + '</div>';
+        }
+        if (d.conditions && d.conditions.length){
+          h += '<div class="d-sec"><h2>شروط الترشيح والدبلوم المطلوب</h2>' + listHTML(d.conditions, "ul") + '</div>';
+        }
+        if (d.docs && d.docs.length){
+          h += '<div class="d-sec"><h2>الوثائق المطلوبة في ملف الترشيح</h2>' + listHTML(d.docs, "ul") + '</div>';
+        }
+        if (d.steps && d.steps.length){
+          h += '<div class="d-sec"><h2>مراحل الترشيح وآجالها</h2>' + listHTML(d.steps, "ol") + '</div>';
+        }
+        h += '<p class="d-note">هذا ملخص منظّم لمضمون الإعلان الرسمي المنشور لهذه المباراة. عند أي اختلاف، يبقى نص قرار فتح المباراة المنشور على البوابة الرسمية هو المرجع الوحيد الملزم — راجعه قبل إيداع ملفك.</p>'
+          + '</div>'
+          + '<aside class="d-side"><div class="applybox">'
+          + '<div class="ab-lbl">آخر أجل للترشيح</div>'
+          + '<div class="ab-date">' + esc(c.deadlineLabel) + '</div>'
+          + '<span class="remain" data-remain="' + idx + '"><span class="dot"></span><span class="rt"></span></span>'
+          + '<div class="examline">تاريخ المباراة: ' + esc(c.exam) + '</div>'
+          + '<a class="btn primary" href="' + esc(c.apply) + '" target="_blank" rel="noopener">التسجيل / الترشح عبر البوابة الرسمية</a>'
+          + '<p class="ab-note">بوابة الترشيح الرسمية لهذه المباراة: <b>' + esc(domainOf(c.apply)) + '</b> (' + esc(c.applyLabel) + '). يُودع الترشيح على البوابة الرسمية وحدها؛ موقع «مبارياتي» يعرض الإعلان كاملاً هنا ولا يستقبل ملفات الترشيح.</p>'
+          + '</div></aside></div>';
+        return h;
+      }
+      var detailView = $("#detailView");
+      var LIST_TITLE = document.title;
+      function showList(){
+        document.body.classList.remove("view-detail");
+        detailView.hidden = true;
+        if (document.title !== LIST_TITLE) document.title = LIST_TITLE;
+      }
+      function showDetail(idx){
+        var c = CONCOURS[idx];
+        if (!c || !c.detail){ showList(); return; }
+        detailView.innerHTML = detailHTML(c, idx);
+        detailView.hidden = false;
+        document.body.classList.add("view-detail");
+        document.title = c.title + " — مبارياتي";
+        window.scrollTo(0, 0);
+        updateRemains();
+      }
+      function route(){
+        var m = /^#\/concours\/(\d+)$/.exec(location.hash || "");
+        if (m){ showDetail(Number(m[1])); return; }
+        var wasDetail = document.body.classList.contains("view-detail");
+        showList();
+        if (wasDetail && location.hash && location.hash.length > 1){
+          var t = null;
+          try { t = document.querySelector(location.hash); } catch(e){ t = null; }
+          if (t) setTimeout(function(){ t.scrollIntoView(); }, 40);
+        }
+      }
+      window.addEventListener("hashchange", route);
+      route();
+
+      /* ================= SALARY CALCULATOR ================= */
+      var IR_BRACKETS = [
+        { up: 40000, rate: 0,    ded: 0 },
+        { up: 60000, rate: 0.10, ded: 4000 },
+        { up: 80000, rate: 0.20, ded: 10000 },
+        { up: 100000, rate: 0.30, ded: 18000 },
+        { up: 180000, rate: 0.34, ded: 22000 },
+        { up: Infinity, rate: 0.37, ded: 27400 }
+      ];
+      function calcFromGross(gross, dep, cimrRate){
+        var cnss = Math.min(gross, 6000) * 0.0448;
+        var amo = gross * 0.0226;
+        var cimr = gross * cimrRate;
+        var fp = Math.min(gross * (gross <= 6500 ? 0.35 : 0.25), 2916.67);
+        var taxableM = Math.max(0, gross - cnss - amo - cimr - fp);
+        var annual = taxableM * 12;
+        var b = IR_BRACKETS.filter(function(x){ return annual <= x.up; })[0] || IR_BRACKETS[IR_BRACKETS.length-1];
+        var ir = Math.max(0, (annual * b.rate - b.ded) / 12);
+        ir = Math.max(0, ir - Math.min(dep,6) * 50);
+        var net = gross - cnss - amo - cimr - ir;
+        return { gross:gross, cnss:cnss, amo:amo, cimr:cimr, fp:fp, taxableM:taxableM, ir:ir, net:net };
+      }
+      function grossFromNet(target, dep, cimrRate){
+        var lo = target, hi = target * 1.9 + 30000, mid = target;
+        for (var i=0; i<60; i++){
+          mid = (lo+hi)/2;
+          if (calcFromGross(mid, dep, cimrRate).net < target) lo = mid; else hi = mid;
+        }
+        return mid;
+      }
+      var salMode = "gn";
+      function renderSalary(){
+        var amount = parseFloat($("#salAmount").value) || 0;
+        var dep = parseInt($("#salDep").value, 10) || 0;
+        var cimrRate = parseFloat($("#salCimr").value) || 0;
+        var gross = salMode === "gn" ? amount : grossFromNet(amount, dep, cimrRate);
+        var r = calcFromGross(gross, dep, cimrRate);
+        var rows = "";
+        if (salMode === "ng") rows += '<tr><td>الراتب الصافي المطلوب</td><td class="v">'+fmt(amount)+' درهم</td></tr>';
+        rows += '<tr><td>الراتب الإجمالي الشهري</td><td class="v">'+fmt(r.gross)+' درهم</td></tr>'
+          + '<tr><td>اشتراك CNSS ‏(4,48% — سقف 6.000 درهم)</td><td class="v neg">− '+fmt(r.cnss)+'</td></tr>'
+          + '<tr><td>اشتراك AMO ‏(2,26%)</td><td class="v neg">− '+fmt(r.amo)+'</td></tr>';
+        if (r.cimr > 0) rows += '<tr><td>التقاعد التكميلي CIMR</td><td class="v neg">− '+fmt(r.cimr)+'</td></tr>';
+        rows += '<tr><td>المصاريف المهنية (تُخصم من الوعاء الضريبي فقط)</td><td class="v">'+fmt(r.fp)+'</td></tr>'
+          + '<tr><td>الدخل الشهري الخاضع للضريبة</td><td class="v">'+fmt(r.taxableM)+' درهم</td></tr>'
+          + '<tr><td>الضريبة على الدخل IR (بعد تخفيض الأعباء العائلية)</td><td class="v neg">− '+fmt(r.ir)+'</td></tr>';
+        $("#salResult").innerHTML =
+            '<div style="font-weight:600;color:var(--muted);font-size:.92rem">الراتب الصافي الشهري</div>'
+          + '<div class="big">'+fmt(r.net)+' <small>درهم</small></div>'
+          + '<div style="color:var(--muted);font-size:.9rem">أي '+fmt(r.net*12)+' درهم سنوياً · الصافي يمثل '+fmt(r.gross? (r.net/r.gross*100):0,1)+'% من الإجمالي</div>'
+          + '<table class="breakdown">'+rows+'</table>';
+      }
+      function setSalMode(m){
+        salMode = m;
+        $("#modeGN").setAttribute("aria-pressed", m==="gn" ? "true":"false");
+        $("#modeNG").setAttribute("aria-pressed", m==="ng" ? "true":"false");
+        $("#salAmountLabel").textContent = m==="gn" ? "الراتب الإجمالي الشهري (درهم)" : "الراتب الصافي المطلوب شهرياً (درهم)";
+        renderSalary();
+      }
+      $("#modeGN").addEventListener("click", function(){ setSalMode("gn"); });
+      $("#modeNG").addEventListener("click", function(){ setSalMode("ng"); });
+      ["salAmount","salDep","salCimr"].forEach(function(id){ $("#"+id).addEventListener("input", renderSalary); });
+      $$("#salPresets button").forEach(function(b){
+        b.addEventListener("click", function(){ $("#salAmount").value = b.getAttribute("data-v"); renderSalary(); });
+      });
+      renderSalary();
+
+      /* ================= CV BUILDER ================= */
+      function dynItem(kind){
+        var d = document.createElement("div"); d.className = "dynitem";
+        if (kind === "exp"){
+          d.innerHTML = '<input type="text" data-f="t" placeholder="المسمى أو المهمة — مثال: متدرب في التدبير الإداري" />'
+            + '<input type="text" data-f="o" placeholder="الشركة / المؤسسة — مثال: شركة …، الدار البيضاء" />'
+            + '<input type="text" data-f="p" placeholder="الفترة — مثال: 2024 – 2026" />'
+            + '<textarea data-f="d" placeholder="مهام وإنجازات باختصار…"></textarea>';
+        } else {
+          d.innerHTML = '<input type="text" data-f="t" placeholder="الشهادة — مثال: الإجازة في العلوم الاقتصادية والتدبير" />'
+            + '<input type="text" data-f="o" placeholder="المؤسسة — مثال: كلية العلوم القانونية والاقتصادية والاجتماعية، سطات" />'
+            + '<input type="text" data-f="p" placeholder="سنة الحصول عليها — مثال: 2026" />';
+        }
+        return d;
+      }
+      var expList = $("#cvExpList"), eduList = $("#cvEduList");
+      expList.appendChild(dynItem("exp")); eduList.appendChild(dynItem("edu"));
+      $("#cvAddExp").addEventListener("click", function(){ expList.appendChild(dynItem("exp")); renderCV(); });
+      $("#cvAddEdu").addEventListener("click", function(){ eduList.appendChild(dynItem("edu")); renderCV(); });
+      function readItems(list){
+        return $$(".dynitem", list).map(function(it){
+          var o = {};
+          $$("[data-f]", it).forEach(function(inp){ o[inp.getAttribute("data-f")] = inp.value.trim(); });
+          return o;
+        }).filter(function(o){ return o.t || o.o || o.p || o.d; });
+      }
+      function cvData(){
+        return {
+          name: $("#cvName").value.trim(), role: $("#cvRole").value.trim(),
+          phone: $("#cvPhone").value.trim(), email: $("#cvEmail").value.trim(),
+          city: $("#cvCity").value.trim(), skills: $("#cvSkills").value.trim(),
+          summary: $("#cvSummary").value.trim(), langs: $("#cvLangs").value.trim(),
+          exp: readItems(expList), edu: readItems(eduList)
+        };
+      }
+      function cvInnerHTML(d, forPrint){
+        var contact = [d.phone, d.email, d.city].filter(Boolean).map(esc).join(" · ");
+        var h = '<h4>'+esc(d.name || "الاسم الكامل")+'</h4>'
+          + (d.role ? '<div class="role">'+esc(d.role)+'</div>' : '')
+          + '<div class="contact">'+(contact || "الهاتف · البريد الإلكتروني · المدينة")+'</div>';
+        if (d.summary) h += '<h5>نبذة</h5><p>'+esc(d.summary)+'</p>';
+        if (d.exp.length){
+          h += '<h5>الخبرات المهنية</h5>' + d.exp.map(function(e){
+            return '<div class="item"><b>'+esc(e.t)+'</b><span>'+esc([e.o, e.p].filter(Boolean).join(" — "))+'</span>'
+              + (e.d ? '<p>'+esc(e.d)+'</p>' : '') + '</div>';
+          }).join("");
+        }
+        if (d.edu.length){
+          h += '<h5>التكوين والشواهد</h5>' + d.edu.map(function(e){
+            return '<div class="item"><b>'+esc(e.t)+'</b><span>'+esc([e.o, e.p].filter(Boolean).join(" — "))+'</span></div>';
+          }).join("");
+        }
+        if (d.skills) h += '<h5>المهارات</h5><p>'+esc(d.skills.split(",").map(function(s){return s.trim();}).filter(Boolean).join(" · "))+'</p>';
+        if (d.langs) h += '<h5>اللغات</h5><p>'+esc(d.langs.split(",").map(function(s){return s.trim();}).filter(Boolean).join(" · "))+'</p>';
+        return h;
+      }
+      function renderCV(){ $("#cvPreview").innerHTML = cvInnerHTML(cvData()); }
+      document.addEventListener("input", function(e){
+        if (e.target.closest && (e.target.closest("#cv") || e.target.id.indexOf("cv")===0)) renderCV();
+      });
+      renderCV();
+      $("#cvDownload").addEventListener("click", function(){
+        var d = cvData();
+        var css = 'body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;color:#1d2a24;margin:40px;line-height:1.6}'
+          + 'h4{font-size:24px;margin:0;color:#0C6B4F}.role{font-weight:600;color:#41544A;margin:2px 0 6px}'
+          + '.contact{font-size:13px;color:#5A6B62;border-bottom:2px solid #0C6B4F;padding-bottom:10px;margin-bottom:12px}'
+          + 'h5{font-size:15px;color:#0C6B4F;margin:16px 0 4px;border-bottom:1px solid #DCE5DF;padding-bottom:3px}'
+          + 'p{margin:0 0 6px}.item{margin-bottom:8px}.item b{display:block}.item span{color:#5A6B62;font-size:13px}'
+          + '@media print{body{margin:12mm}}';
+        var html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السيرة الذاتية — '+esc(d.name||"")+'</title><style>'+css+'</style></head><body>'
+          + cvInnerHTML(d, true) + '</body></html>';
+        download("cv-" + (d.name ? d.name.replace(/\s+/g,"-") : "mbryty") + ".html", html, "text/html;charset=utf-8");
+        toast("تم تحميل السيرة الذاتية");
+      });
+
+      /* ================= LETTER GENERATOR ================= */
+      var ltType = "motiv";
+      var MONTHS = ["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"];
+      function todayAr(){
+        var d = new Date();
+        return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+      }
+      function ph(v){ return v ? v : "………………"; }
+      function letterText(){
+        var name = $("#ltName").value.trim(), city = $("#ltCity").value.trim(),
+            phone = $("#ltPhone").value.trim(), email = $("#ltEmail").value.trim(),
+            diploma = $("#ltDiploma").value.trim(), org = $("#ltOrg").value.trim(),
+            post = $("#ltPost").value.trim(), skills = $("#ltSkills").value.trim();
+        var head = ph(name) + "\n" + (city ? city + "، " : "") + "في " + todayAr()
+          + ((phone||email) ? "\n" + [phone, email].filter(Boolean).join(" · ") : "");
+        if (ltType === "motiv"){
+          return head + "\n\n"
+            + "إلى السيد(ة) مدير(ة) الموارد البشرية\n" + ph(org) + "\n\n"
+            + "الموضوع: رسالة تحفيزية للترشح لمنصب " + ph(post) + "\n\n"
+            + "سيدي(تي) المدير(ة)،\n\n"
+            + "يشرفني أن أتقدم إليكم بترشيحي لشغل منصب " + ph(post) + " الذي أعلنتم عن فتح باب الترشيح له، وذلك لما أتوفر عليه من تكوين ومهارات تنسجم مع متطلبات هذا المنصب ومهامه.\n\n"
+            + "أنا حاصل(ة) على " + ph(diploma) + "."
+            + (skills ? " " + skills.replace(/\s+$/,"") + (skills.trim().slice(-1)==="." ? "" : ".") : " وقد مكّنني مساري الدراسي والمهني من اكتساب كفاءات في التنظيم والتواصل والعمل الجماعي، إضافة إلى إتقان أدوات الإعلاميات المكتبية.")
+            + "\n\nإن انضمامي إلى مصالحكم سيشكل بالنسبة لي فرصة حقيقية لتوظيف كفاءاتي في خدمة مؤسستكم والمساهمة في أهدافها، وأنا على يقين بأن جدّيتي وحماسي سيكونان في مستوى تطلعاتكم.\n\n"
+            + "وفي انتظار ردكم الكريم، تقبلوا، سيدي(تي) المدير(ة)، فائق عبارات التقدير والاحترام.\n\n"
+            + "الإمضاء:\n" + ph(name);
+        }
+        return head + "\n\n"
+          + "إلى السيد(ة) المسؤول(ة) عن " + ph(org) + "\n\n"
+          + "الموضوع: طلب المشاركة في مباراة توظيف " + ph(post) + "\n\n"
+          + "سيدي(تي)،\n\n"
+          + "يشرفني أن أتقدم إلى سيادتكم بهذا الطلب قصد المشاركة في مباراة توظيف " + ph(post) + " التي تنظمها " + ph(org) + ".\n\n"
+          + "وأحيطكم علماً بأنني حاصل(ة) على " + ph(diploma) + "، وأنني أستوفي الشروط المطلوبة في إعلان المباراة، وأضع رهن إشارتكم جميع الوثائق المكونة لملف ترشيحي."
+          + (skills ? " " + skills.replace(/\s+$/,"") + (skills.trim().slice(-1)==="." ? "" : ".") : "")
+          + "\n\nوتقبلوا، سيدي(تي)، أسمى عبارات التقدير والاحترام.\n\n"
+          + "الإمضاء:\n" + ph(name);
+      }
+      function renderLetter(){ $("#ltPreview").textContent = letterText(); }
+      ["ltName","ltCity","ltPhone","ltEmail","ltDiploma","ltOrg","ltPost","ltSkills"].forEach(function(id){
+        $("#"+id).addEventListener("input", renderLetter);
+      });
+      function setLtType(t){
+        ltType = t;
+        $("#ltMotiv").setAttribute("aria-pressed", t==="motiv" ? "true":"false");
+        $("#ltDemande").setAttribute("aria-pressed", t==="demande" ? "true":"false");
+        renderLetter();
+      }
+      $("#ltMotiv").addEventListener("click", function(){ setLtType("motiv"); });
+      $("#ltDemande").addEventListener("click", function(){ setLtType("demande"); });
+      renderLetter();
+      $("#ltCopy").addEventListener("click", function(){
+        var txt = letterText();
+        function done(){ toast("تم نسخ نص الرسالة"); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch(e){ toast("تعذّر النسخ — حمّل الملف النصي"); }
+          document.body.removeChild(ta);
+        }
+      });
+      $("#ltDownload").addEventListener("click", function(){
+        download(ltType==="motiv" ? "lettre-motivation.txt" : "demande-participation.txt", letterText());
+        toast("تم تحميل الرسالة");
+      });
+    })();
+    </script>
+  </body>
+</html>
